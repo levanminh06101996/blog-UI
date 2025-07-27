@@ -44,7 +44,9 @@ const TopicList = ({ topics = [], loading = false, className, ...props }) => {
               {topic.image && (
                 <div className={styles.iconContainer}>
                   {typeof topic.image === "string" ? (
-                    <span className={styles.emoji}>{topic.image}</span>
+                    <span className={styles.emoji}>
+                      <img src={topic.image} alt="" />
+                    </span>
                   ) : (
                     <FallbackImage
                       src={topic.image}

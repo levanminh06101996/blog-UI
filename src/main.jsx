@@ -8,14 +8,12 @@ import { Provider as ReduxProvider } from "react-redux";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <ReduxProvider store={store}>
-    <React.StrictMode>
-      <ErrorBoundary>
-        <BrowserRouter>
-          <ScrollToTop>
-            <AppRoutes />
-          </ScrollToTop>
-        </BrowserRouter>
-      </ErrorBoundary>
-    </React.StrictMode>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <ScrollToTop>
+          <AppRoutes />
+        </ScrollToTop>
+      </BrowserRouter>
+    </ErrorBoundary>
   </ReduxProvider>
 );

@@ -7,10 +7,10 @@ import Loading from "../../components/Loading/Loading";
 import styles from "./Topic.module.scss";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchTopics } from "../../features/api/topicsSlice";
-
 const Topic = () => {
   const dispatch = useDispatch();
-  const { data: topics, status } = useSelector((state) => state.topics);
+  const topics = useSelector((state) => state.topics.items);
+  const status = useSelector((state) => state.topics.status);
   const { slug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   useEffect(() => {
@@ -32,108 +32,132 @@ const Topic = () => {
   const postsPerPage = 10;
 
   // Mock data - replace with actual API calls
-  const mockTopics = {
-    javascript: {
-      id: 1,
-      name: "JavaScript",
-      slug: "javascript",
-      description:
-        "Everything about JavaScript programming language, frameworks, and best practices.",
-      icon: "🚀",
-      postCount: 45,
-      createdAt: "2023-01-15",
-    },
-    react: {
-      id: 2,
-      name: "React",
-      slug: "react",
-      description:
-        "React.js tutorials, tips, and advanced patterns for building modern web applications.",
-      icon: "⚛️",
-      postCount: 32,
-      createdAt: "2023-02-10",
-    },
-    nodejs: {
-      id: 3,
-      name: "Node.js",
-      slug: "nodejs",
-      description:
-        "Server-side JavaScript development with Node.js and its ecosystem.",
-      icon: "🟢",
-      postCount: 28,
-      createdAt: "2023-01-20",
-    },
-    css: {
-      id: 4,
-      name: "CSS",
-      slug: "css",
-      description:
-        "Modern CSS techniques, animations, and responsive design patterns.",
-      icon: "🎨",
-      postCount: 23,
-      createdAt: "2023-03-05",
-    },
-  };
+  // const mockTopics = {
+  //   javascript: {
+  //     id: 1,
+  //     name: "JavaScript",
+  //     slug: "javascript",
+  //     description:
+  //       "Everything about JavaScript programming language, frameworks, and best practices.",
+  //     icon: "🚀",
+  //     postCount: 45,
+  //     createdAt: "2023-01-15",
+  //   },
+  //   react: {
+  //     id: 2,
+  //     name: "React",
+  //     slug: "react",
+  //     description:
+  //       "React.js tutorials, tips, and advanced patterns for building modern web applications.",
+  //     icon: "⚛️",
+  //     postCount: 32,
+  //     createdAt: "2023-02-10",
+  //   },
+  //   nodejs: {
+  //     id: 3,
+  //     name: "Node.js",
+  //     slug: "nodejs",
+  //     description:
+  //       "Server-side JavaScript development with Node.js and its ecosystem.",
+  //     icon: "🟢",
+  //     postCount: 28,
+  //     createdAt: "2023-01-20",
+  //   },
+  //   css: {
+  //     id: 4,
+  //     name: "CSS",
+  //     slug: "css",
+  //     description:
+  //       "Modern CSS techniques, animations, and responsive design patterns.",
+  //     icon: "🎨",
+  //     postCount: 23,
+  //     createdAt: "2023-03-05",
+  //   },
+  // };
 
-  const generateMockPosts = (topicName, page = 1) => {
-    const posts = [];
-    const startIndex = (page - 1) * postsPerPage;
+  // const generateMockPosts = (topicName, page = 1) => {
+  //   const posts = [];
+  //   const startIndex = (page - 1) * postsPerPage;
 
-    for (let i = 1; i <= postsPerPage; i++) {
-      const postIndex = startIndex + i;
-      posts.push({
-        id: `${slug}-${postIndex}`,
-        title: `${topicName} Tutorial ${postIndex}: Advanced Concepts and Best Practices`,
-        excerpt: `Learn advanced ${topicName} concepts in this comprehensive tutorial. We'll cover important topics, best practices, and real-world examples that will help you become a better developer.`,
-        slug: `${slug}-tutorial-${postIndex}`,
-        author: {
-          name: "John Doe",
-          avatar: `https://via.placeholder.com/32?text=JD`,
-        },
-        publishedAt: new Date(2024, 0, postIndex).toISOString(),
-        readTime: Math.floor(Math.random() * 10) + 3,
-        topic: topicName,
-        featuredImage: `https://via.placeholder.com/400x200?text=${topicName}+${postIndex}`,
-      });
-    }
+  //   for (let i = 1; i <= postsPerPage; i++) {
+  //     const postIndex = startIndex + i;
+  //     posts.push({
+  //       id: `${slug}-${postIndex}`,
+  //       title: `${topicName} Tutorial ${postIndex}: Advanced Concepts and Best Practices`,
+  //       excerpt: `Learn advanced ${topicName} concepts in this comprehensive tutorial. We'll cover important topics, best practices, and real-world examples that will help you become a better developer.`,
+  //       slug: `${slug}-tutorial-${postIndex}`,
+  //       author: {
+  //         name: "John Doe",
+  //         avatar: `https://via.placeholder.com/32?text=JD`,
+  //       },
+  //       publishedAt: new Date(2024, 0, postIndex).toISOString(),
+  //       readTime: Math.floor(Math.random() * 10) + 3,
+  //       topic: topicName,
+  //       featuredImage: `https://via.placeholder.com/400x200?text=${topicName}+${postIndex}`,
+  //     });
+  //   }
 
-    return posts;
-  };
+  //   return posts;
+  // };
+
+  // useEffect(() => {
+  //   if (status === "idle") {
+  //     dispatch(fetchTopics());
+  //   }
+  // }, [status, dispatch]);
 
   // Fetch topic data
-  useEffect(() => {
-    const fetchTopic = async () => {
-      setLoading(true);
-      setError(null);
+  // useEffect(() => {
+  //   const fetchTopic = async () => {
+  //     setLoading(true);
+  //     setError(null);
 
-      try {
-        // Simulate API delay
-        await new Promise((resolve) => setTimeout(resolve, 500));
+  //     try {
+  //       // Simulate API delay
+  //       await new Promise((resolve) => setTimeout(resolve, 500));
 
-        const topicData = mockTopics[slug];
-        if (!topicData) {
-          setError("Topic not found");
-          return;
-        }
+  //       const topicData = mockTopics[slug];
+  //       if (!topicData) {
+  //         setError("Topic not found");
+  //         return;
+  //       }
 
-        setTopic(topicData);
+  //       setTopic(topicData);
 
-        // Calculate total pages
-        const totalPostsCount = topicData.postCount;
-        setTotalPages(Math.ceil(totalPostsCount / postsPerPage));
-      } catch (err) {
-        setError("Failed to load topic");
-      } finally {
-        setLoading(false);
-      }
-    };
+  //       // Calculate total pages
+  //       const totalPostsCount = topicData.postCount;
+  //       setTotalPages(Math.ceil(totalPostsCount / postsPerPage));
+  //     } catch (err) {
+  //       setError("Failed to load topic");
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
 
-    if (slug) {
-      fetchTopic();
-    }
-  }, [slug]);
+  //   if (slug) {
+  //     fetchTopic();
+  //   }
+  // }, [slug]);
 
   // Fetch posts for current page
+
+  useEffect(() => {
+    setLoading(true);
+    setError(null);
+
+    if (topics && topics.length > 0) {
+      const foundTopic = topics.find((t) => t.slug === slug);
+      if (foundTopic) {
+        setTopic(foundTopic);
+        setTotalPages(Math.ceil(foundTopic.posts_count / postsPerPage));
+      } else {
+        setError("Topic not found");
+      }
+    }
+
+    setLoading(false);
+  }, [slug, topics]);
+
   useEffect(() => {
     const fetchPosts = async () => {
       if (!topic) return;
@@ -142,12 +166,15 @@ const Topic = () => {
 
       try {
         // Simulate API delay
-        await new Promise((resolve) => setTimeout(resolve, 300));
-
-        const mockPosts = generateMockPosts(topic.name, currentPage);
-        setPosts(mockPosts);
+        const startIndex = (currentPage - 1) * postsPerPage;
+        const paginatedPosts = topic.posts.slice(
+          startIndex,
+          startIndex + postsPerPage
+        );
+        setPosts(paginatedPosts);
       } catch (err) {
         console.error("Failed to load posts:", err);
+        setError("Failed to load posts");
       } finally {
         setPostsLoading(false);
       }
@@ -185,15 +212,13 @@ const Topic = () => {
       </div>
     );
   }
-
   return (
     <div className={styles.topicPage}>
       <div className="container">
-        {/* Topic Header */}
         <TopicHeader topic={topic} />
 
-        {/* Posts List */}
         <PostList
+          topic={topic}
           posts={posts}
           loading={postsLoading}
           currentPage={currentPage}

@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Input, Button } from "../../components";
 import styles from "./Login.module.scss";
-import * as httpRequest from "../../services/authService";
+// import { fetchUsers } from "../../features/auth/authAsync";
+import { loginUser } from "../../features/auth/usersSlice";
 import { useDispatch } from "react-redux";
-import { fetchUsers } from "../../features/auth/authAsync";
 const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -63,11 +63,15 @@ const Login = () => {
     setIsSubmitting(true);
 
     try {
-      const res = await httpRequest.login(formData);
-      localStorage.setItem("token", res.data.access_token);
-      localStorage.setItem("refreshToken", res.data.refresh_token);
-      console.log(res);
-      dispatch(fetchUsers);
+      dispatch(loginUser(formData)).then(() => {
+        navigate("/");
+      });
+
+      // const res = await httpRequest.login(formData);
+      // localStorage.setItem("token", res.data.access_token);
+      // localStorage.setItem("refreshToken", res.data.refresh_token);
+      // console.log(res);
+      // dispatch(fetchUsers());
       // Simulate API call
       await new Promise((resolve) => setTimeout(resolve, 1500));
 

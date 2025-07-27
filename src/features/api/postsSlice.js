@@ -7,7 +7,7 @@ export const fetchPosts = createAsyncThunk("posts/fetchPosts", async () => {
 });
 
 const postsSlice = createSlice({
-  name: "Posts",
+  name: "posts",
   initialState: {
     items: [],
     status: "idle",

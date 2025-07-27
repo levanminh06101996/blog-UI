@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import viteLogo from "/vite.svg";
 import FallbackImage from "./components/FallbackImage/FallbackImage";
 import "./App.css";
 
 function App() {
   const [count, setCount] = useState(0);
+
+  if (status === "loading") {
+    return <div>Loading...</div>;
+  }
 
   return (
     <>

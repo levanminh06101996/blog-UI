@@ -1,10 +1,5 @@
 import * as httpRequest from "../utils/httpRequest";
 
-export const getCurrentUser = async () => {
-  const res = await httpRequest.get("/auth/me");
-  return res;
-};
-
 export const login = async (data) => {
   const res = await httpRequest.post("/auth/login", data);
   return res;
@@ -34,7 +29,6 @@ export const forgotPassword = async (data) => {
 };
 
 export default {
-  getCurrentUser,
   login,
   register,
   refreshToken,

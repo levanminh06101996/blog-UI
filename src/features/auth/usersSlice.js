@@ -1,33 +1,66 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import * as httpRequest from "../../services/userService";
 
-export const fetchUsers = createAsyncThunk("users/fetchUsers", async () => {
-  const res = await httpRequest.getAll();
+export const loginUser = createAsyncThunk(
+  "auth/loginUser",
+  async (credentials) => {
+    const res = await httpRequest.login(credentials);
+    return res;
+  }
+);
+
+export const fetchUserInfo = createAsyncThunk("users/fetchUsers", async () => {
+  const res = await httpRequest.getCurrentUser();
   return res.data;
 });
 
 const usersSlice = createSlice({
   name: "users",
   initialState: {
-    items: [],
+    user: [],
     status: "idle",
     error: null,
   },
-  reducers: {},
+  reducers: {
+    logout: (state) => {
+      state.user = null;
+      localStorage.removeItem("token");
+      localStorage.removeItem("refresh_token");
+    },
+  },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchUsers.pending, (state) => {
+      .addCase(loginUser.pending, (state) => {
         state.status = "loading";
       })
-      .addCase(fetchUsers.fulfilled, (state, action) => {
+      .addCase(loginUser.fulfilled, (state, action) => {
         state.status = "succeeded";
-        state.items = action.payload;
+        state.user = action.payload.user;
+        console.log("actionPayload ", action.payload);
+        localStorage.setItem("token", action.payload.data.access_token);
+        localStorage.setItem(
+          "refresh_token",
+          action.payload.data.refresh_token
+        );
       })
-      .addCase(fetchUsers.rejected, (state, action) => {
+      .addCase(loginUser.rejected, (state, action) => {
+        state.status = "failed";
+        state.error = action.error.message;
+      })
+      .addCase(fetchUserInfo.pending, (state) => {
+        state.status = "loading";
+      })
+      .addCase(fetchUserInfo.fulfilled, (state, action) => {
+        state.status = "succeeded";
+        state.user = action.payload;
+      })
+      .addCase(fetchUserInfo.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.error.message;
       });
   },
 });
+
+export const { logout } = usersSlice.actions;
 
 export default usersSlice.reducer;

@@ -5,15 +5,34 @@ export const create = async (data) => {
   return res;
 };
 
+export const getBySlug = async (slug) => {
+  const res = await httpRequest.get(`/posts/slug/${slug}`);
+  return res;
+};
+
 export const getAll = async () => {
   const res = await httpRequest.get("/posts");
   return res;
 };
 
-export const getOne = async (id) => {
-  const res = await httpRequest.get(`/posts/${id}`);
-  return res;
+export const getAllTrending = async () => {
+  const res = await httpRequest.get("/topics/topics/topicTrending");
+  return res.data;
 };
+
+export const getAllFeaturedPosts = async () => {
+  const res = await httpRequest.get("/topics/topics/featured");
+  return res.data;
+};
+export const getAllLatestPosts = async () => {
+  const res = await httpRequest.get(`/topics/topics/latest`);
+  return res.data;
+};
+
+// export const getOne = async (id) => {
+//   const res = await httpRequest.get(`/posts/${id}`);
+//   return res;
+// };
 
 export const update = async (id, data) => {
   const res = await httpRequest.put(`/posts/${id}`, data);
@@ -28,7 +47,10 @@ export const del = async (id) => {
 export default {
   create,
   getAll,
-  getOne,
+  getBySlug,
   update,
   del,
+  getAllTrending,
+  getAllFeaturedPosts,
+  getAllLatestPosts,
 };

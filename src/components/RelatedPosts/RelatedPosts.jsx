@@ -1,7 +1,7 @@
-import PropTypes from 'prop-types';
-import PostCard from '../PostCard/PostCard';
-import EmptyState from '../EmptyState/EmptyState';
-import styles from './RelatedPosts.module.scss';
+import PropTypes from "prop-types";
+import PostCard from "../PostCard/PostCard";
+import EmptyState from "../EmptyState/EmptyState";
+import styles from "./RelatedPosts.module.scss";
 
 const RelatedPosts = ({
   posts = [],
@@ -14,7 +14,10 @@ const RelatedPosts = ({
 
   if (loading) {
     return (
-      <section className={`${styles.relatedPosts} ${className || ''}`} {...props}>
+      <section
+        className={`${styles.relatedPosts} ${className || ""}`}
+        {...props}
+      >
         <h2 className={styles.title}>Related Posts</h2>
         <div className={styles.grid}>
           {Array.from({ length: maxPosts }, (_, index) => (
@@ -27,7 +30,10 @@ const RelatedPosts = ({
 
   if (displayPosts.length === 0) {
     return (
-      <section className={`${styles.relatedPosts} ${className || ''}`} {...props}>
+      <section
+        className={`${styles.relatedPosts} ${className || ""}`}
+        {...props}
+      >
         <h2 className={styles.title}>Related Posts</h2>
         <EmptyState
           icon="📰"
@@ -39,16 +45,32 @@ const RelatedPosts = ({
   }
 
   return (
-    <section className={`${styles.relatedPosts} ${className || ''}`} {...props}>
+    <section className={`${styles.relatedPosts} ${className || ""}`} {...props}>
       <h2 className={styles.title}>Related Posts</h2>
       <div className={styles.grid}>
-        {displayPosts.map((post) => (
-          <PostCard
-            key={post.id}
-            {...post}
-            compact
-          />
-        ))}
+        {displayPosts.map((post) => {
+          const topic =
+            post.topics && post.topics.length > 0 ? post.topics[0] : null;
+          const content = post.content || "";
+          const readTime = Math.ceil(content.split(" ").length / 200) || 1;
+
+          return (
+            <PostCard
+              key={post.id}
+              title={post.title}
+              excerpt={post.description}
+              author={post.user}
+              publishedAt={post.createdAt}
+              topic={topic?.name}
+              slug={post.slug}
+              featuredImage={post.cover}
+              likes={post.likes_count}
+              views={post.views_count}
+              readTime={readTime}
+              compact
+            />
+          );
+        })}
       </div>
     </section>
   );

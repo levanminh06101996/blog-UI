@@ -41,7 +41,7 @@ const Home = () => {
     statusFeatured === "loading" ||
     statusLatest === "loading";
   const hasError = errorTrending || errorFeatured || errorLatest;
-
+  console.log("topiccua topictrending", topicsTrending);
   if (isLoading) {
     return (
       <div className="container">

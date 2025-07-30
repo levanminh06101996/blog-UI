@@ -31,7 +31,8 @@ const Topic = () => {
   const [totalPages, setTotalPages] = useState(1);
   const postsPerPage = 10;
 
-  // Mock data - replace with actual API calls
+  console.log(" Slug param:", slug);
+
   // const mockTopics = {
   //   javascript: {
   //     id: 1,

@@ -7,6 +7,7 @@ import postsPublicReducer from "../features/api/postsPublicSlice";
 import postsTrendingReducer from "../features/api/postsTrendingSlice";
 import postFeaturedPostsReducer from "../features/api/featuredPostsSlice";
 import latestPostsReducer from "../features/api/latestPostsSlice";
+import postsByKeyReducer from "../features/api/postsByKeySlice";
 export const store = configureStore({
   reducer: {
     users: usersReducer,
@@ -17,6 +18,7 @@ export const store = configureStore({
     postsTrending: postsTrendingReducer,
     postsFeatured: postFeaturedPostsReducer,
     latestPosts: latestPostsReducer,
+    postsByKey: postsByKeyReducer,
   },
 });
 export default store;

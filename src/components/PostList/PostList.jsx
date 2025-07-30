@@ -53,6 +53,8 @@ const PostList = ({
     <div className={`${styles.postList} ${className || ""}`} {...props}>
       <div className={`${styles.postsContainer} ${styles[layout]}`}>
         {posts.map((post) => {
+          const content = post.content || "";
+          const readTime = Math.ceil(content.split(" ").length / 200) || 1;
           return (
             <div key={post.id || post.slug} className={styles.postItem}>
               <PostCard
@@ -60,7 +62,7 @@ const PostList = ({
                 excerpt={post.meta_description}
                 author={post.user}
                 publishedAt={post.updatedAt}
-                readTime={post.updateat}
+                readTime={readTime}
                 topic={post.topics?.[0].name}
                 slug={post.slug}
                 featuredImage={post.thumbnail}

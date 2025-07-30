@@ -50,25 +50,29 @@ const FeaturedPosts = ({
       {showTitle && <h2 className={styles.title}>{title}</h2>}
 
       <div className={styles.postsGrid}>
-        {displayPosts.map((post, index) => (
-          <div
-            key={post.id || post.slug}
-            className={`${styles.postItem} ${
-              index === 0 ? styles.featured : ""
-            }`}
-          >
-            <PostCard
-              title={post.title}
-              excerpt={post.excerpt}
-              author={post.user}
-              publishedAt={post.createdAt}
-              readTime={post.readTime}
-              topic={post.topics?.[0].name}
-              slug={post.slug}
-              featuredImage={post.thumbnail}
-            />
-          </div>
-        ))}
+        {displayPosts.map((post, index) => {
+          const content = post.content || "";
+          const readTime = Math.ceil(content.split(" ").length / 200) || 1;
+          return (
+            <div
+              key={post.id || post.slug}
+              className={`${styles.postItem} ${
+                index === 0 ? styles.featured : ""
+              }`}
+            >
+              <PostCard
+                title={post.title}
+                excerpt={post.description}
+                author={post.user}
+                publishedAt={post.createdAt}
+                readTime={readTime}
+                topic={post.topics?.[0].name}
+                slug={post.slug}
+                featuredImage={post.thumbnail}
+              />
+            </div>
+          );
+        })}
       </div>
     </section>
   );

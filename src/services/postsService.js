@@ -29,6 +29,11 @@ export const getAllLatestPosts = async () => {
   return res.data;
 };
 
+export const getByKey = async (key) => {
+  const res = await httpRequest.get(`/posts/${key}`);
+  return res.data;
+};
+
 // export const getOne = async (id) => {
 //   const res = await httpRequest.get(`/posts/${id}`);
 //   return res;
@@ -53,4 +58,5 @@ export default {
   getAllTrending,
   getAllFeaturedPosts,
   getAllLatestPosts,
+  getByKey,
 };

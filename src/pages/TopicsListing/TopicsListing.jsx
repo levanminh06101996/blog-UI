@@ -15,7 +15,6 @@ const TopicsListing = () => {
       dispatch(fetchTopics());
     }
   }, [status, dispatch]);
-  console.log("topics cua toi", topics);
 
   if (status === "loading") {
     return (

@@ -66,6 +66,7 @@ const Profile = () => {
       </div>
     );
   }
+  console.log("user o day la", user);
   const handlePageChange = (page) => {
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -318,14 +319,26 @@ const Profile = () => {
                 <div className={styles.aboutTab}>
                   <AuthorInfo
                     author={{
-                      name: user.post.user,
+                      // name: user.username,
+                      // title: user.title,
+                      // bio: user.about,
+                      // avatar: user.avatar,
+                      // social: user.social,
+                      // postsCount: user.posts_count,
+                      // followers: user.followers_count,
+                      // following: user.following_count,
+                      username: user.username,
+                      name: `${user.first_name} ${user.last_name}`,
                       title: user.title,
-                      bio: user.title,
+                      about: user.about,
                       avatar: user.avatar,
-                      social: user.social,
-                      postsCount: user.posts_count,
-                      followers: user.followers_count,
-                      following: user.following_count,
+                      twitter_url: user.twitter_url,
+                      github_url: user.github_url,
+                      linkedin_url: user.linkedin_url,
+                      website_url: user.website_url,
+                      posts_count: user.posts_count,
+                      followers_count: user.followers_count,
+                      following_count: user.following_count,
                     }}
                     showFollowButton={false}
                   />

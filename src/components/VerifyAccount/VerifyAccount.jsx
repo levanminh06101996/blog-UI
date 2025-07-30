@@ -46,7 +46,7 @@ const VerifyAccount = () => {
           color: "#2151bc",
         }}
       >
-        Bạn Đã Xác Thực Tài Khoản Thành Công
+        Bạn Đã Đăng Kí Tài Khoản Thành Công
       </h1>
       <p>{status}</p>
     </div>

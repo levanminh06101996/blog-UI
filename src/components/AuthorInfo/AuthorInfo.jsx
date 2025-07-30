@@ -58,26 +58,26 @@ const AuthorInfo = ({
               }`}
               className={styles.nameLink}
             >
-              {name}
+              {author.username}
             </Link>
           </h3>
           {title && <p className={styles.title}>{title}</p>}
 
           {/* Stats */}
           <div className={styles.stats}>
-            {postsCount !== undefined && (
+            {author.posts_count !== undefined && (
               <span className={styles.stat}>
-                <strong>{postsCount}</strong> Posts
+                <strong>{author.posts_count}</strong> Posts
               </span>
             )}
-            {followers !== undefined && (
+            {author.followers_count !== undefined && (
               <span className={styles.stat}>
-                <strong>{followers}</strong> Followers
+                <strong>{author.followers_count}</strong> Followers
               </span>
             )}
-            {following !== undefined && (
+            {author.following_count !== undefined && (
               <span className={styles.stat}>
-                <strong>{following}</strong> Following
+                <strong>{author.following_count}</strong> Following
               </span>
             )}
           </div>
@@ -92,19 +92,19 @@ const AuthorInfo = ({
         )}
       </div>
 
-      {showBio && bio && (
+      {showBio && author.about && (
         <div className={styles.bio}>
-          <p>{bio}</p>
+          <p>{author.about}</p>
         </div>
       )}
 
-      {showSocial && Object.keys(social).length > 0 && (
+      {author.twitter_url && Object.keys(author.twitter_url).length > 0 && (
         <div className={styles.social}>
           <span className={styles.socialLabel}>Connect:</span>
           <div className={styles.socialLinks}>
-            {social.twitter && (
+            {author.twitter_url && (
               <a
-                href={social.twitter}
+                href={author.twitter_url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialLink}
@@ -120,9 +120,9 @@ const AuthorInfo = ({
                 </svg>
               </a>
             )}
-            {social.github && (
+            {author.github_url && (
               <a
-                href={social.github}
+                href={author.github_url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialLink}
@@ -138,9 +138,9 @@ const AuthorInfo = ({
                 </svg>
               </a>
             )}
-            {social.linkedin && (
+            {author.linkedin_url && (
               <a
-                href={social.linkedin}
+                href={author.linkedin_url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialLink}
@@ -156,9 +156,9 @@ const AuthorInfo = ({
                 </svg>
               </a>
             )}
-            {social.website && (
+            {author.website_url && (
               <a
-                href={social.website}
+                href={author.website_url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialLink}
@@ -183,18 +183,18 @@ const AuthorInfo = ({
 
 AuthorInfo.propTypes = {
   author: PropTypes.shape({
-    name: PropTypes.string.isRequired,
+    // name: PropTypes.string.isRequired,
     username: PropTypes.string,
     title: PropTypes.string,
     bio: PropTypes.string,
     avatar: PropTypes.string.isRequired,
     social: PropTypes.shape({
-      twitter: PropTypes.string,
-      github: PropTypes.string,
-      linkedin: PropTypes.string,
-      website: PropTypes.string,
+      twitter_url: PropTypes.string,
+      github_url: PropTypes.string,
+      linkedin_url: PropTypes.string,
+      website_url: PropTypes.string,
     }),
-    postsCount: PropTypes.number,
+    posts_count: PropTypes.number,
     followers: PropTypes.number,
     following: PropTypes.number,
   }),

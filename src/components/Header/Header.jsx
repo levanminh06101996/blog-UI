@@ -224,13 +224,13 @@ const Header = () => {
                       <div className={styles.dropdownHeader}>
                         <div className={styles.dropdownUserInfo}>
                           <div className={styles.dropdownUserName}>
-                            {user?.name}
+                            {user?.username}
                           </div>
                           <div className={styles.dropdownUserEmail}>
                             {user?.email}
                           </div>
                           <div className={styles.dropdownUserRole}>
-                            {user?.role}
+                            {user?.title}
                           </div>
                         </div>
                       </div>

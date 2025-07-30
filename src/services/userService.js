@@ -27,6 +27,7 @@ export const getOneUsername = async (username) => {
 //   );
 //   return res;
 // };
+
 export const getCurrentUser = async () => {
   const res = await httpRequest.get("/auth/me");
   return res;
